@@ -847,9 +847,9 @@
       const bar = document.getElementById("announce");
       bar.querySelectorAll(".ann-msg").forEach(m => m.remove());
       bar.querySelector(".ann-pause").style.display = "none";   // con un solo aviso no hay nada que pausar
-      bar.insertAdjacentHTML("afterbegin", `<a class="ann-msg on bf" href="#coleccion"><strong>${PROMO.nombre}</strong><span><span class="bf-largo">${PROMO.aviso} ${PROMO.hastaTxt}</span><span class="bf-corto">${PROMO.pct}% en todo</span></span><u>Ver aros</u></a>`);
+      bar.insertAdjacentHTML("afterbegin", `<a class="ann-msg on bf" href="#lanzamientos"><strong>${PROMO.nombre}</strong><span><span class="bf-largo">${PROMO.aviso} ${PROMO.hastaTxt}</span><span class="bf-corto">${PROMO.pct}% en todo</span></span><u>Ver los nuevos</u></a>`);
       document.querySelector('.hero-visual .bead[style*="--green"]')?.remove();   // la mostacilla de esa esquina taparía el sello
-      document.querySelector(".hero-foto").insertAdjacentHTML("afterbegin", `<a class="bf-sello" href="#coleccion" aria-label="${PROMO.nombre}: ${PROMO.aviso}"><b>−${PROMO.pct}%</b><span>${PROMO.nombre}</span></a>`);
+      document.querySelector(".hero-foto").insertAdjacentHTML("afterbegin", `<a class="bf-sello" href="#lanzamientos" aria-label="${PROMO.nombre}: ${PROMO.aviso}"><b>−${PROMO.pct}%</b><span>${PROMO.nombre}</span></a>`);
       // y un pop up que lo anuncia una vez por visitante (promo-popup.js)
       window.KIKA_PROMO = PROMO;
       document.body.appendChild(Object.assign(document.createElement("script"), { src: "promo-popup.js" }));
