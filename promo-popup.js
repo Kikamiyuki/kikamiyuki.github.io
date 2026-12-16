@@ -58,7 +58,7 @@
         </h2>
         <p class="kp-txt">Todos los aros y anillos tienen ${P.pct}% de descuento. Elige tu par y pídelo por DM.</p>
         <p class="kp-sin"><i aria-hidden="true">✓</i>No necesitas código: el precio ya viene rebajado.</p>
-        <button type="button" class="kp-btn">Ver la colección</button>
+        <button type="button" class="kp-btn">Ver los nuevos</button>
         <p class="kp-foot">Válido ${P.hastaTxt} a las 23:59.</p>
       </div>`;
     document.body.appendChild(back);
@@ -79,8 +79,9 @@
     back.querySelector(".kp-x").addEventListener("click", cerrar);
     back.querySelector(".kp-btn").addEventListener("click", () => {
       cerrar();
-      const coleccion = document.getElementById("coleccion");
-      if (coleccion) coleccion.scrollIntoView({ behavior: "smooth" });
+      // lleva a los aros nuevos (lanzamientos); si no hay, a la colección
+      const destino = document.getElementById("lanzamientos") || document.getElementById("coleccion");
+      if (destino) destino.scrollIntoView({ behavior: "smooth" });
     });
 
     back.querySelector(".kp-card").focus();
